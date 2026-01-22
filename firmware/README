@@ -1,0 +1,17 @@
+atmega32a running at 16mhz
+
+Needs a USB bootloader: run make in bootloader folder
+sudo avrdude -c usbtiny -p m32 -B 100 -U flash:w:main.hex:i
+
+Fuses:
+https://eleccelerator.com/fusecalc/fusecalc.php?chip=atmega32a&LOW=F1&HIGH=99&LOCKBIT=FF
+sudo avrdude -c usbtiny -p m32 -U lfuse:w:0xDE:m -U hfuse:w:0x99:m -U lock:w:0xFF:m
+
+
+Compiling qmk firmware sends it to ~/qmk_firmware
+
+
+
+Ψ Created a new keymap called mikovtun in: /home/mikael/qmk_firmware/keyboards/kb_elmo/aek2_usb/keymaps/mikovtun.
+Ψ Compile a firmware with your new keymap by typing: qmk compile -kb kb_elmo/aek2_usb -km mikovtun.
+
